@@ -55,4 +55,8 @@ During tinkering with the command line options, I discovered the Cmd module and 
 ### The layout
 The base track running around the Christmas tree is the loop from the set powered by the first driver from the MotorShield, expanded with some straight track pieces. One of the straight track pieces is replaced with the (Right Hand) point from Expansion Pack E with the rest of Expansion Pack E added to the secondary track, insulated, so that this piece is managed by the second driver from the MotorShield. Another straight is replaced by the Left Hand Point and everything, except the point, from the second Expansion Pack E is attached to this Left Hand Point. Also insulated and connected to the third driver on the MotorShield.
 
-Both points are operated via the Point Motors, connected to the Relay module. (each connected separately of course)
+Both points are operated via the Point Motors, connected to the Relay module. (each connected separately of course).
+
+I also added a couple of sensors to know where on the track the trains are, in order to switch points, switch track segments and accelerate/decelerate trains.
+
+Head to the Demo page for an explantion and example of how I run my setup.
