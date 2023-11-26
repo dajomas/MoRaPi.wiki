@@ -1,57 +1,123 @@
 *** This is a placeholder, under construction ***
 
-```text
-t = track(name, host, port, pin_enable, pin_fwd, pin_rev, tracks, max_speed, steps, ctime, switch_pins, point_pins debug, help)
-Where:
-    name of the instance (default=track)
-    host is the system running pigpiod (default=localhost)
-    port is the port pigpiod listens to (default=8888)
-    pin_enable is the gpio pin# to enable the motor (default=None)
-    pin_fwd is the gpio pin# for forward (default=17)
-    pin_rev is the gpio pin# for backword (default=18)
-    tracks is a list of lists, each sublist contains the forward pin, reverse pin and optionally the enable pin
-        if empty, pin_fwd, pin_rev and pin_enable will be used
-    max_speed is the highest allowed speed setting (default=1)
-    steps is the number of steps taken to accelerate for 0 to max_speed and
-        to decellerate from max_speed to 0
-    ctime is the number of seconds taken to accelerate for 0 to max_speed and
-        to decellerate from max_speed to 0
-    switch_pins is a list of gpio pin numbers that are connected to switches (default empty)
-    point_pins is a list of gpio pin numbers that are connected to point motor relays (default empty)
-    if debug is greater than 0 messages are printed (higher number is more messages
+# Create an instance
 
-* <direction> can be c.go_forward, c.go_backward or c.go_stop
-> Set track speed and direction
-    t.set_speed(<Speed>, <direction>, <force>)
-> Run for a specific time and slow to stop
-    t.run_for(<Speed (1)>,<direction (c.go_forward)>,<duration is seconds> (10))
-> Run until a switch is passed 'count' number of times
-    t.run_until(<Speed (1)>,<direction (c.go_forward)>,<switch# (0)>,<count (1)>
-> slow the track down to stop
-    t.stop()
-> emergency stop
-    t.stop(t.force_stop)
-> wait for a specific time
-    t.pause(<duration in seconds>)
-
-> Set point to state 0
-    t.point_state_0(<point_nr>)
-> Set point to state 1
-    t.point_state_1(<point_nr>)
-> Toggle point state
-    t.point_toggle(<point_nr>)
-
-> Add callback function to monitor speed and direction. Can be called multiple times to add multiple callback functions.
-  Each time speed or direction changes, all bound functions are called with the new speed or direction as argument
-    t.bind_speed_to(<function>)
-    t.bind_direction_to(<function>)
-
-> Show current settings
-    t.show_settings()
-> Switch tracks (if multiple tracks are provided via the tracks parameter)
-    t.set_track(<track_nr>)
-> Turn track on if an enable pin is used
-    t.on()
-> Turn track off if an enable pin is used
-    t.off()
+Create the instance using a call to the Track object
+```python
+class Track(name="track",
+            host='localhost', port=8888,
+            pin_enable=None, pin_fwd=17, pin_rev=18, tracks=[],
+            max_speed=1.0, steps=10, ctime=5,
+            sensor_pins=[], point_pins=[],
+            debug=0, help=False)
 ```
+
+**Important** This class uses the GPIO number to address the pins on the Raspberry Pi. These are different than the physical pins. (See [Tom's Hardware](https://www.tomshardware.com/reviews/raspberry-pi-gpio-pinout,6122.html) for more details) (ie. GPIO17 should be referenced as 17 and not 11 (it's physical pin number))
+
+The example below uses the defaults to manage a track on connected to the Raspberry Pi this is run on and start the train running forward at top speed, let it run for 10 seconds and then stop:
+```python
+from railway import Track
+
+myTrack = Track()
+
+myTrack.set_speed(1, myTrack.go_forward)
+myTrack.pause(10)
+myTrack.stop()
+```
+## Class options
+
+|Option|default|description|
+|---|---|---|
+|name|```track```|The name of this track, arbitrary name that is not used except when showing the settings|
+|host|```localhost```|Hostname or ip address of the Raspberry Pi that controls the tracks|
+|port|```8888```|Port on which pigpiod is listening on the host configured in the ```host``` option|
+|pin_enable|```None```|When the motor driver (i.e. L298N H-Bridge) is using an enable pin, it is defined here with the GPIO number|
+|pin_fwd|```17```|The GPIO pin that is connected to the forward pin of the motor driver|
+|pin_rev|```18```|The GPIO pin that is connected to the reverse pin of the motor driver|
+|tracks|```[]```|A list of lists that defines the different tracks. (See for more details below the table)|
+|max_speed|||
+|steps
+|ctime
+|sensor_pins
+|point_pins
+|debug
+|help
+
+### tracks
+
+Each list element consists of 2 or 3 GPIO pin numbers.
+* forward pin
+* reverse pin
+* enable pin (optional)
+
+The default pin_enable, pin_fwd and pin_rev values will be converted into this list of lists if ```tracks``` is empty and will be as follows
+```python
+[ [ 17, 18 ] ]
+```
+
+The example below defines 3 tracks, one without an enable pin and 2 with an enable pin
+```python
+[ [ 23, 24, 25 ], [ 9, 11, 10 ], [ 13, 19 ] ]
+```
+* track[0] has forward pin 23, reverse pin 24 and enable pin 25
+* track[1] has forward pin 9, reverse pin 11 and enable pin 10
+* track[2] has forward pin 13 and reverse pin 19
+
+## Methods
+
+### Track management
+
+#### on
+```python
+myTrack.on()
+```
+
+#### off
+```python
+myTrack.off()
+```
+#### set_track
+
+### Movements
+
+#### set_speed
+
+#### run_for
+
+#### run_until
+
+#### wait_for_sensor
+
+#### stop
+
+#### pause
+
+### points
+
+#### point_state_0
+
+#### point_state_1
+
+#### point_toggle
+
+### Miscellaneous
+
+#### bind_speed_to
+
+#### bind_direction_to
+
+#### bind_sensor_to
+
+#### show_settings 
+
+#### is_ok
+
+## Properties
+
+#### name
+
+#### speed
+
+#### direction
+
+#### direction_str
