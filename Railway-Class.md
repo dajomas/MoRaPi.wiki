@@ -80,50 +80,52 @@ myTrack = Track(host="myrailway.mydomain.net",
 
 ### Track management
 
-#### on
+#### on()
 ```python
 myTrack.on()
 ```
 
-#### off
+#### off()
 ```python
 myTrack.off()
 ```
-#### set_track
+#### set_track(track_nr=0)
 
 ### Movements
 
-#### set_speed
+#### set_speed(speed=0, direction=1, force=False)
 
-#### run_for
+#### run_for(speed=1, direction=1, delay=10)
 
-#### run_until
+#### run_until(speed=1, direction=1, sensor_nr=0, count=1)
 
-#### wait_for_sensor
+#### wait_for_sensor(sensor_nr=0, count=1)
 
-#### stop
+#### stop(force=0)
 
-#### pause
+#### pause(delay)
 
 ### points
 
-#### point_state_0
+#### point_state_0(point_nr)
 
-#### point_state_1
+#### point_state_1(point_nr)
 
-#### point_toggle
+#### point_toggle(point_nr)
 
 ### Miscellaneous
 
-#### bind_speed_to
+#### bind_track(callback)
 
-#### bind_direction_to
+#### bind_speed(callback)
 
-#### bind_sensor_to
+#### bind_direction(callback)
 
-#### show_settings 
+#### bind_sensor(callback)
 
-#### is_ok
+#### show_settings()
+
+#### is_ok() -> Boolean
 
 ## Properties
 
