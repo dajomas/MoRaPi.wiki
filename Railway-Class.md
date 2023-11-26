@@ -12,9 +12,9 @@ class Track(name="track",
             debug=0, help=False)
 ```
 
-**Important** This class uses the GPIO number to address the pins on the Raspberry Pi. These are different than the physical pins. (See [Tom's Hardware](https://www.tomshardware.com/reviews/raspberry-pi-gpio-pinout,6122.html) for more details) (ie. GPIO17 should be referenced as 17 and not 11 (it's physical pin number))
+**Important** This class uses the GPIO number to address the pins on the Raspberry Pi. These are different than the physical pins. (See [Tom's Hardware](https://www.tomshardware.com/reviews/raspberry-pi-gpio-pinout,6122.html) for more details and [GPIO pin mapping](https://github.com/dajomas/MoRaPi/wiki/GPIO-pin-mapping) on this Wiki) (ie. GPIO17 should be referenced as 17 and not 11 (it's physical pin number))
 
-The example below uses the defaults to manage a track on connected to the Raspberry Pi this is run on and start the train running forward at top speed, let it run for 10 seconds and then stop:
+The example below uses the defaults to manage a track connected to the Raspberry Pi this is run on and start the train running forward at top speed, let it run for 10 seconds and then stop:
 ```python
 from railway import Track
 
@@ -35,13 +35,13 @@ myTrack.stop()
 |pin_fwd|```17```|The GPIO pin that is connected to the forward pin of the motor driver|
 |pin_rev|```18```|The GPIO pin that is connected to the reverse pin of the motor driver|
 |tracks|```[]```|A list of lists that defines the different tracks. (See for more details below the table)|
-|max_speed|||
-|steps
-|ctime
-|sensor_pins
-|point_pins
-|debug
-|help
+|max_speed|```1```|A value between 0 and 1 to define the maximum amount of power that is allowed to the track by the H-Bridge (1 means 100%)|
+|steps|```10```|When accelerating or decelerating, this number defines how many steps the class uses to go from 0 to the maximum speed or from the maximum speed to 0|
+|ctime|```5```|Number of seconds the class uses to go from 0 to maximum speed or from maximum speed to 0. This number, together with ```steps``` is used to calculate the delay between each acceleration or deceleration step|
+|sensor_pins|```[]```|list of all the sensor pins|
+|point_pins|```[]```|list of all the point pins|
+|debug|```0```|Hight debug value cause more debug output|
+|help|```False```|Set this to True to display help. No Tracks, Sensors nor Points are initialized.|
 
 ### tracks
 
@@ -62,6 +62,19 @@ The example below defines 3 tracks, one without an enable pin and 2 with an enab
 * track[0] has forward pin 23, reverse pin 24 and enable pin 25
 * track[1] has forward pin 9, reverse pin 11 and enable pin 10
 * track[2] has forward pin 13 and reverse pin 19
+
+### Examples
+
+To connect to a remote Raspberry Pi with hostname myrailway.mydomain.net with 3 track segments connected to the first 3 connections on a MotorShield from SB Components (This is what I am using, hence the example), 2 points connected to a 4 channel relay block and 3 Reed switch sensors use the following code snippet
+```python
+myTrack = Track(host="myrailway.mydomain.net",
+                tracks=[ [27, 22, 17], [23, 24, 25], [9, 11, 10] ],
+                sensor_pins=[ 16, 20, 21],
+                point_pins=[ 19, 26])
+```
+* *The MotorShield is a HAT for the Raspberry Pi so all pins are hard wired on the board*
+* *GPIO pins 16,20 and 21 are physical pins 36,38 and 40*
+* *GPIO pins 19 and 26 are physical pins 35 and 37*
 
 ## Methods
 
