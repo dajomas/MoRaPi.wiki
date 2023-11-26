@@ -1,8 +1,6 @@
-*** UNDER CONSTRUCTION ***
-
 # Welcome to the MoRaPi wiki!
 
-MoRaPi is a set of Python3 scripts to control a model railway. The Readme file in the repository explains how the scripts can be installed, here you will find detailed information on the 3 ways you can use the scripts:
+MoRaPi (ModelRailway for Pi) is a set of Python3 scripts to control a model railway. The Readme file in the repository explains how the scripts can be installed, here you will find detailed information on the 3 ways you can use the scripts:
 
 * As a [class](https://github.com/dajomas/MoRaPi/wiki/Railway-Class) from your own Python scripts (railway.py)
 * Directly from the [command line](https://github.com/dajomas/MoRaPi/wiki/Command-Line) (model_train.py)
