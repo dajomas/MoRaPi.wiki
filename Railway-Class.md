@@ -81,14 +81,9 @@ myTrack = Track(host="myrailway.mydomain.net",
 ### Track management
 
 #### ```on()```
-```python
-myTrack.on()
-```
 
 #### ```off()```
-```python
-myTrack.off()
-```
+
 #### ```set_track(track_nr=0)```
 
 ### Movements
@@ -97,9 +92,9 @@ myTrack.off()
 
 #### ```run_for(speed=1, direction=1, delay=10)```
 
-#### ```run_until(speed=1, direction=1, sensor_nr=0, count=1)
+#### ```run_until(speed=1, direction=1, sensor_nr=0, count=1)```
 
-#### ```wait_for_sensor(sensor_nr=0, count=1)
+#### ```wait_for_sensor(sensor_nr=0, count=1)```
 
 #### ```stop(force=0)```
 
