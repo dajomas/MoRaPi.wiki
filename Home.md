@@ -23,4 +23,4 @@ When the class was underway I started building the command line. It got so exten
 During tinkering with the command line options, I discovered the Cmd module and thought: "I need me some of that!" And guess what.... you can now manage the elements interactively. Explanation of all the commands I build in can be found on the [interactive](https://github.com/dajomas/MoRaPi/wiki/Interactive) page.
 
 
-Head to the Demo page for an explantion and example of how I run my setup.
+Head to the [Demo](https://github.com/dajomas/MoRaPi/wiki/Demo) page for an explantion and example of how I run my setup.
