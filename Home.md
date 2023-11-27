@@ -42,11 +42,12 @@ During tinkering with the command line options, I discovered the Cmd module and 
 #### Automation
 * Raspberry Pi 4
 * [Motorshield for Raspberry Pi](https://shop.sb-components.co.uk/products/motorshield-for-raspberry-pi)
-* 4-Channel 5V Relay module
+* [4-Channel 5V Relay module](https://www.kiwi-electronics.com/nl/4-kanaals-5v-relais-module-1330)
 * T-Breakout for Raspberry Pi
 * 400-point Breadboard
 * 2x 2.1mm DC barrel jack
-* 2x reed-switch
+* 2x reed-switch (Had to tack a magnet to the bottom of the locomotives for reed-switches to work)
+* 2x IR sensor (just for testing, reed-switches work just as well)
 ### 3D printed parts
 * track shoe to hold the reed
 * track shoe to guide cables
