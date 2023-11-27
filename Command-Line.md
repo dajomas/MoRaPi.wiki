@@ -58,7 +58,9 @@ options:
                     stop:               no options
                     Where:
                         SPEED       a float value between 0 and 1
-                        DIRECTION   -1 (backwards) or 1 (forward)
+                        DIRECTION   -1,back,b,reverse,r (backwards),
+                                    0,s,stop (stop) or
+                                    1,f,forward (forward)
                         FORCE       True/False if False, gradually change speed
                         DURATION    number of seconds
                         SENSOR      sensor number as defined by the --sensor options.
