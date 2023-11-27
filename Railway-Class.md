@@ -76,19 +76,70 @@ myTrack = Track(host="myrailway.mydomain.net",
 * *GPIO pins 16,20 and 21 are physical pins 36,38 and 40*
 * *GPIO pins 19 and 26 are physical pins 35 and 37*
 
+## Properties
+
+#### ```name```
+Returns the name of the current track
+
+```python
+print(myTrack.name)
+```
+#### ```speed```
+Returns the current speed
+
+#### ```direction```
+
+#### ```direction_str```
+
+#### ```go_forward```
+
+#### ```go_backward```
+
+#### ```go_stop```
+
+#### ```force_stop```
+
 ## Methods
 
 ### Track management
 
 #### ```on()```
+Turn the current track segment on if it uses the enable pin and it's currently off. All movement methods will no longer perform any action.
+
+Example:
+```python
+myTrack.on()
+```
 
 #### ```off()```
+Turn the current track segment off if it uses the enable pin and it's currently on. All movement methods will perform their expected actions.
+
+Example:
+```python
+myTrack.off()
+```
 
 #### ```set_track(track_nr=0)```
+Make the mentioned track the active track and turn it on (if it uses an enable pin). By default, it will switch to, and turn on track number 0
+
+Example:
+```python
+myTrack.set_track(2)
+```
+```python
+myTrack.set_track(track_nr=2)
+```
+Both examples above make track number 2 (the third entry in the tracks list of lists, in the example above that would be the track with pins 9,11 and 10) active and turn it on
+
+```python
+myTrack.set_track()
+```
+Make track number 0 (the first entry in the tracks list of lists, in the example above that would be the track with pins 27,22 and 17) active and turn it on
 
 ### Movements
 
 #### ```set_speed(speed=0, direction=1, force=False)```
+
 
 #### ```run_for(speed=1, direction=1, delay=10)```
 
@@ -121,13 +172,3 @@ myTrack = Track(host="myrailway.mydomain.net",
 #### ```show_settings()```
 
 #### ```is_ok() -> Boolean```
-
-## Properties
-
-#### ```name```
-
-#### ```speed```
-
-#### ```direction```
-
-#### ```direction_str```
