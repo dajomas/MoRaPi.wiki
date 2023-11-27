@@ -57,7 +57,7 @@ options:
                     point_toggle:       <POINT>
                     stop:               no options
                     Where:
-                        SPEED       0 - 1
+                        SPEED       a float value between 0 and 1
                         DIRECTION   -1 (backwards) or 1 (forward)
                         FORCE       True/False if False, gradually change speed
                         DURATION    number of seconds
