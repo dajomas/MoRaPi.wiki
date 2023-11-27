@@ -65,7 +65,7 @@ The example below defines 3 tracks, one without an enable pin and 2 with an enab
 
 ### Examples
 
-To connect to a remote Raspberry Pi with hostname myrailway.mydomain.net with 3 track segments connected to the first 3 connections on a [MotorShield from SB Components](https://shop.sb-components.co.uk/products/motorshield-for-raspberry-pi) (This is what I am using, hence the example), 2 points connected to a 4 channel relay block and 3 Reed switch sensors use the following code snippet
+To connect to a remote Raspberry Pi with hostname myrailway.mydomain.net with 3 track segments connected to the first 3 connections on a [MotorShield from SB Components](https://shop.sb-components.co.uk/products/motorshield-for-raspberry-pi) (This is what I am using, hence the example), 2 points connected to a 4 channel relay board ([this](https://www.kiwi-electronics.com/nl/4-kanaals-5v-relais-module-1330) is the one I use in my setup) and 3 Reed switch sensors use the following code snippet
 ```python
 myTrack = Track(host="myrailway.mydomain.net",
                 tracks=[ [27, 22, 17], [23, 24, 25], [9, 11, 10] ],
