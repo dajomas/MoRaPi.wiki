@@ -163,6 +163,8 @@ Make track number 0 (the first entry in the tracks list of lists, in the example
 
 ### Miscellaneous
 
+#### ```sensor_id(pin=None)```
+
 #### ```bind_track(callback)```
 
 #### ```bind_speed(callback)```
