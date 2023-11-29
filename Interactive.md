@@ -16,6 +16,12 @@ In interactive mode, you can use the following commands to control the track (al
 
 ### Track control
 
+#### ```add_track```
+
+#### ```add_sensor```
+
+#### ```add_point```
+
 #### ```set_track```
 
 #### ```on```
