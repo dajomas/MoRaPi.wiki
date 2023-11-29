@@ -1,7 +1,7 @@
 *** This is a placeholder, under construction ***
 
 ```text
-usage: model_train.py [-h] [-v] [--name NAME] [-f {set_speed,run_for,run_until,demo,program,script,interactive}]
+usage: model_track.py [-h] [-v] [--name NAME] [-f {set_speed,run_for,run_until,demo,program,script,interactive}]
                       [--host HOST] [--port PORT] [--steps STEPS] [--ctime CTIME] [--list-presets]
                       [--preset PRESETS] [--fwd PIN_FWD] [--rev PIN_REV] [--enable PIN_ENABLE]
                       [--track [TRACKS [TRACKS ...]]] [-s SENSOR_PINS] [-p POINT_PINS] [--speed SPEED]
@@ -11,7 +11,7 @@ usage: model_train.py [-h] [-v] [--name NAME] [-f {set_speed,run_for,run_until,d
 optional arguments:
   -h, --help            show this help message and exit
   -v, --v, --verbose    increase verbosity, more v's is more output (default: 0)
-  --name NAME           Name of the train (default: train)
+  --name NAME           Name of the track (default: track)
   -f {set_speed,run_for,run_until,demo,program,script,interactive},
   --f {set_speed,run_for,run_until,demo,program,script,interactive},
   --function {set_speed,run_for,run_until,demo,program,script,interactive}
