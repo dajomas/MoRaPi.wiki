@@ -154,7 +154,6 @@ Make track number 0 (the first entry in the tracks list of lists, in the example
 
 #### ```set_speed(speed=0, direction=1, force=False)```
 
-
 #### ```run_for(speed=1, direction=1, delay=10)```
 
 #### ```run_until(speed=1, direction=1, sensor_nr=0, count=1)```
@@ -185,6 +184,10 @@ Make track number 0 (the first entry in the tracks list of lists, in the example
 
 #### ```bind_sensor(callback)```
 
+#### ```get_track_status(track_nr)```
+
 #### ```show_settings()```
+
+#### ```help()```
 
 #### ```is_ok() -> Boolean```
