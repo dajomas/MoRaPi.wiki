@@ -1,10 +1,29 @@
 *** This is a placeholder, under construction ***
 
 ```text
-$ python3 model_train.py --help
-usage: model_train.py [-h] [-f {set_speed,run_for,run_until,demo,program,script,interactive}] [--name NAME] [--host HOST] [--port PORT] [--enable PIN_ENABLE] [--fwd PIN_FWD] [--rev PIN_REV]
-                      [--track [TRACKS [TRACKS ...]]] [--steps STEPS] [--ctime CTIME] [-s SENSOR_PINS] [-p POINT_PINS] [-v] [--speed SPEED] [--direction {-1,r,reverse,b,back,backward,0,s,stop,1,f,forward}]
-                      [--duration DURATION] [--count COUNT] [--script SCRIPT] [--program [CMD_OPTIONS [CMD_OPTIONS ...]]] [--save FILE] [--list-presets] [--preset PRESETS]
+usage: model_train.py [-h] [-v] [--name NAME] [-f {set_speed,run_for,run_until,demo,program,script,interactive}] [--host HOST] [--port PORT] [--steps STEPS] [--ctime CTIME] [--list-presets] [--preset PRESETS]
+                      [--fwd PIN_FWD] [--rev PIN_REV] [--enable PIN_ENABLE] [--track [TRACKS [TRACKS ...]]] [-s SENSOR_PINS] [-p POINT_PINS] [--speed SPEED]
+                      [--direction {-1,r,reverse,b,back,backward,0,s,stop,1,f,forward}] [--duration DURATION] [--count COUNT] [--script SCRIPT] [--program [CMD_OPTIONS [CMD_OPTIONS ...]]] [--save FILE]
+
+usage: model_train.py [-h] [-v] 
+                      [--name NAME]
+                      [-f {set_speed,run_for,run_until,demo,program,script,interactive}]
+
+                      [--host HOST] [--port PORT] 
+
+                      [--steps STEPS] [--ctime CTIME]
+
+                      [--list-presets] [--preset PRESETS]
+                      [--fwd PIN_FWD] [--rev PIN_REV] [--enable PIN_ENABLE]
+                      [--track [TRACKS [TRACKS ...]]]
+                      [-s SENSOR_PINS] [-p POINT_PINS] 
+
+                      [--speed SPEED] 
+                      [--direction {-1,r,reverse,b,back,backward,0,s,stop,1,f,forward}]
+                      [--duration DURATION] [--count COUNT]
+
+                      [--script SCRIPT]
+                      [--program [CMD_OPTIONS [CMD_OPTIONS ...]]] [--save FILE] 
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -21,7 +40,8 @@ optional arguments:
   --steps STEPS         Number of steps to go from MIN/MAX to MAX/MIN (default: 10)
   --ctime CTIME         Number of seconds to go from MIN/MAX to MAX/MIN (default: 5)
   -s SENSOR_PINS, --s SENSOR_PINS, --sensor SENSOR_PINS
-                        GPIO number of a sensor, can be specified multiple times, for run_until at least one is required (default: [])
+                        GPIO number of a sensor, can be specified multiple times, 
+                        for run_until uses the first sensor, so at least one is required (default: [])
   -p POINT_PINS, --p POINT_PINS, --point POINT_PINS
                         GPIO number of a point, can be specified multiple times (default: [])
   -v, --v, --verbose    increase verbosity, more v's is more output (default: 0)
