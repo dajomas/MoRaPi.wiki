@@ -81,31 +81,51 @@ myTrack = Track(host="myrailway.mydomain.net",
 ## Properties
 
 #### ```name```
-Returns the name of the current track
+Returns the name of the current track.
 
-```python
-print(myTrack.name)
-```
 #### ```speed```
-Returns the current speed
+Returns the current speed of the current track segment. This value is retrieved from the Motor object associated to the current track segment
 
 #### ```direction```
+Returns the numeric value of the direction of movement for the current track segment. -1 is reversed, 0 is stopped, 1 is forward
 
 #### ```direction_str```
+Returns the string representation of the direction of movement for the current track segment
 
 #### ```tracks```
+List the pins for all the track segments
 
 #### ```sensors```
+Lists the pins for all the sensors
 
 #### ```points```
+Lists the pins for all the points
 
 #### ```go_forward```
+```myTrack.go_forward``` can be used to set the direction of movement instead of the numerical value (1)
+
+For instance:
+```python
+myTrack.set_speed(speed=1, direction=myTrack.go_forward)
+```
+instead of:
+```python
+myTrack.set_speed(speed=1, direction=1)
+```
 
 #### ```go_backward```
+Same as with ```go_forward```
 
 #### ```go_stop```
+Same as with ```go_forward```
 
 #### ```force_stop```
+use with the ```stop()``` property to immediately stop the movement on the current track without decellerating.
+
+Example:
+```python
+myTrack.stop(myTrack.force_stop)
+```
 
 ## Methods
 
