@@ -12,7 +12,9 @@ optional arguments:
   -h, --help            show this help message and exit
   -v, --v, --verbose    increase verbosity, more v's is more output (default: 0)
   --name NAME           Name of the train (default: train)
-  -f {set_speed,run_for,run_until,demo,program,script,interactive}, --f {set_speed,run_for,run_until,demo,program,script,interactive}, --function {set_speed,run_for,run_until,demo,program,script,interactive}
+  -f {set_speed,run_for,run_until,demo,program,script,interactive},
+  --f {set_speed,run_for,run_until,demo,program,script,interactive},
+  --function {set_speed,run_for,run_until,demo,program,script,interactive}
                         Function to run (default: interactive)
   --host HOST           Name of the host that runs pigpiod (default: localhost)
   --port PORT           Port on which pigpio is listening (default: 8888)
@@ -81,5 +83,4 @@ optional arguments:
                         REVERSE PIN GPIO number of the reverse pin
                         ENABLE PIN  GPIO number of the enable pin
                         SENSOR PIN  GPIO number of the sensor pin
-                        POINT PIN   GPIO number of the point pin
-```
+                        POINT PIN   GPIO number of the point pin```
