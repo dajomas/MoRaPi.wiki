@@ -93,6 +93,12 @@ Returns the current speed
 
 #### ```direction_str```
 
+#### ```tracks```
+
+#### ```sensors```
+
+#### ```points```
+
 #### ```go_forward```
 
 #### ```go_backward```
@@ -104,6 +110,12 @@ Returns the current speed
 ## Methods
 
 ### Track management
+
+#### ```add_track(fwd_pin=None, rev_pin=None, enable_pin=None)```
+
+#### ```add_sensor(sensor_pin=None)```
+
+#### ```add_point(point_pin=None)```
 
 #### ```on()```
 Turn the current track segment on if it uses the enable pin and it's currently off. All movement methods will no longer perform any action.
